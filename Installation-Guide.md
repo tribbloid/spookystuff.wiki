@@ -1,9 +1,9 @@
 SpookyStuff > Installation Guide
 =================
 
-###Install Dependencies
+###1. Install Dependencies
 
-#### 1-Line installation
+####1.a. 1-Line installation
 
 The easiest (and most stable) way to install on a Ubuntu cluster is to use the Ansible script provided in [SpookyOps](https://github.com/tribbloid/spookyops). It will install and configure the recommended stack of third-party dependencies on a remote cluster with minimal effort.
 
@@ -91,10 +91,9 @@ Ansible can't be used to deploy locally (to the machine itself running the scrip
   export PHANTOMJS_PATH="/usr/lib/phantomjs/bin/phantomjs"
   ```
 
-#### Manual Installation
+####1.b. Manual Installation
 
-Dependencies can be installed manually on all machines by using your favorite package manager, installer and web clients. This gives you more flexibility but is more repetitive and tedious, particularly for large cluster.
-Only recommended if:
+The same dependencies can be installed manually on the cluster by using your favorite package manager, installer and web clients. This gives you more flexibility but takes more repetitive and tedious work, particularly for large cluster. Therefore it is only recommended if:
 
 1. Your cluster has OS other than Ubuntu.
 2. Your cluster has packages and applications known to be in conflict with some dependencies. (We try to avoid this as much as possible, please submit an issue so we can cover your case)
@@ -146,7 +145,7 @@ sudo pip install ipython[notebook] #(interchangeable with: conda update ipython)
 
 Please submit an issue or contact a committer for any error you've encountered.
 
-###Install SpookyStuff on master node
+###2. Install SpookyStuff on master node
 
 SpookyStuff JAR can be downloaded directly or built from source code:
 
@@ -177,11 +176,9 @@ That's it! Now you have 4 options:
   ```
   - write your own application by including spookystuff-core in your maven/sbt dependencies.
     
-###Install ISpooky on master node
+###3. Install ISpooky on master node
 
-(main project page: https://github.com/tribbloid/ISpooky)
-
-ISpooky is an interactive query/visualization UI on top of SpookyStuff & IPython, it allows you to improvise queries and all kinds of Spark programs in your browser:
+[ISpooky](https://github.com/tribbloid/ISpooky) is an interactive query/visualization UI on top of SpookyStuff & [IPython](http://ipython.org/), it allows you to improvise queries and all kinds of Spark programs in your browser:
 
 ![ISpooky-notebook UI](http://i.imgur.com/gSQw6Ab.png)
 
@@ -202,7 +199,7 @@ MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512M -XX:ReservedCodeCacheSize=512m" mvn inst
 cd ../ISpooky
 MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512M -XX:ReservedCodeCacheSize=512m" mvn install
 ```
-This will generate an uber JAR under `ISPooky/shell/target/scala-2.10` which will serve as the backend server. A new IPython profile has to be created to enable it to be linked to IPython UI:
+This will generate an uber JAR under `ISPooky/shell/target/scala-2.10` which will serve as a backend engine of IPython. A new IPython profile has to be created to enable it to be linked to IPython UI:
 
 ###### create a IPython profile
 
@@ -254,7 +251,3 @@ http://<Spark master's public IP/DNS>:8888/
 And create a new notebook. If you can run examples without error in command line or browser, your installation is successful:
 
 ![ISpooky dir](http://i.imgur.com/BNGh1j8.png)
-
-###Where to start from here?
-
-...to be continue
