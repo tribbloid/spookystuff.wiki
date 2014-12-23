@@ -12,7 +12,7 @@ The easiest (and most stable) way to install on a Ubuntu cluster is to use the A
 namely, they all need a public IP/DNS accessible from each other and from your local computer.
 You also need to setup password-less SSH login on all cluster nodes ([click me if don't know how to do this](https://www.liberiangeek.net/2014/08/enable-password-less-ssh-logon-ubuntu-servers/)), remember the private key you generated/adopted in this step: you will need it in step 4.
 
-###### download/git-clone this project to your local directory.
+###### download/git-clone SpookyOps to your local directory.
 
 ```bash
 git clone https://github.com/tribbloid/spookyops
