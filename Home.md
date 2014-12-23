@@ -1,4 +1,4 @@
-SpookyStuff > Wiki
+SpookyStuff > Home
 ===========
 
 ... is a scalable query engine for web scraping/data mashup/acceptance QA. The goal is to allow the Web being queried and ETL'ed like a relational database.
