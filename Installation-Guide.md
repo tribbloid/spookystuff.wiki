@@ -5,14 +5,19 @@ SpookyStuff > Installation Guide
 
 #### 1-Line installation
 
-The easiest way to install on a Ubuntu cluster is to use the provided Ansible script. It will install and configure the recommended stack of third-party dependencies on a remote cluster with minimal effort.
+The easiest (and most stable) way to install on a Ubuntu cluster is to use the Ansible script provided in [SpookyOps](https://github.com/tribbloid/spookyops). It will install and configure the recommended stack of third-party dependencies on a remote cluster with minimal effort.
 
 ###### Setup a cluster and assure mutual connectivity
 
 namely, they all need a public IP/DNS accessible from each other and from your local computer.
-You also need to setup password-less SSH login on all cluster nodes (click me if don't know how to do this), a private key is required for this and for step 4.
+You also need to setup password-less SSH login on all cluster nodes ([click me if don't know how to do this](https://www.liberiangeek.net/2014/08/enable-password-less-ssh-logon-ubuntu-servers/)), remember the private key you generated/adopted in this step: you will need it in step 4.
 
-###### download/git-clone this project into your local computer.
+###### download/git-clone this project to your local directory.
+
+```bash
+git clone https://github.com/tribbloid/spookyops
+cd spookyops
+```
 
 ###### Create and edit inventory configuration files from their templates
 
@@ -63,9 +68,9 @@ The provided Ansible script is only tested on Ubuntu, support for other platform
 Ansible can't be used to deploy locally (to the machine itself running the script). This feature is deliberately omitted to avoid catastrophic changes to your personal computer.
 
 > The main deployment scripts do many things upon one tap, namely:
-
-- [x] upgrade all packages to latest version
-- [x] install utility packages on all machines
+> 
+> - [x] upgrade all packages to latest version
+> - [x] install utility packages on all machines
   - Oracle-Java 7 (can be substitute by (but not coexist with) openjdk 1.7, required by all Java applications including Apache Spark)
   - curl (required for downloading packages that are not distributed through Ubuntu central repository)
   - python-pip (required for installing python packages, namely IPython and IPython-notebook)
@@ -92,7 +97,7 @@ Dependencies can be installed manually on all machines by using your favorite pa
 Only recommended if:
 
 1. Your cluster has OS other than Ubuntu.
-2. Your cluster has packages and applications known to be in conflict with some dependencies. (We are trying to avoid this as much as possible, please submit an issue so we can cover your case) 
+2. Your cluster has packages and applications known to be in conflict with some dependencies. (We try to avoid this as much as possible, please submit an issue so we can cover your case)
 3. You prefer to install different packages with identical functionality (e.g. Java 8, OpenJDK, Anaconda)
 
 The following commands and settings are compatible with Ubuntu, please use their counterparts for installation on other OS.
@@ -161,7 +166,7 @@ This will generate 2 uber JARs under `spookystuff/shell/target/scala-2.10` and `
   ```MAVEN_OPTS="-Xmx3g -XX:MaxPermSize=512M -XX:ReservedCodeCacheSize=512m" mvn install -DskipTests=true```
 
 That's it! Now you have 4 options:
-  - install ISpooky and write queries in browser `(See next section)`
+  - install ISpooky and write queries in browser `(recommended, see next section)`
   - launch spooky-shell and write queries in command line:
   ```bash
   ./bin/spooky-shell.sh
@@ -176,7 +181,7 @@ That's it! Now you have 4 options:
 
 (main project page: https://github.com/tribbloid/ISpooky)
 
-ISpooky is an interactive query/visualization UI on top of SpookyStuff & IPython, it allows you to improvise queries and other Spark programs in your browser:
+ISpooky is an interactive query/visualization UI on top of SpookyStuff & IPython, it allows you to improvise queries and all kinds of Spark programs in your browser:
 
 ![ISpooky-notebook UI](http://i.imgur.com/gSQw6Ab.png)
 
