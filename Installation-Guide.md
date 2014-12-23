@@ -1,4 +1,5 @@
-SpookyStuff Wiki > Installation Guide
+SpookyStuff > Installation Guide
+=================
 
 ###Install Dependencies
 
