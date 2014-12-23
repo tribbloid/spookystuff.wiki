@@ -147,10 +147,13 @@ Please submit an issue or contact a committer for any error you've encountered.
 
 ###2. Install SpookyStuff on master node
 
-SpookyStuff JAR can be downloaded directly or built from source code:
+SpookyStuff JARs can be [downloaded directly](https://github.com/tribbloid/spookystuff/releases/tag/0.3.0-RC1) or built from source code:
 
 a. to download pre-built JAR directly:
-```curl -w...```
+```bash
+wget https://github.com/tribbloid/spookystuff/releases/download/0.3.0-RC1/spookystuff-example-assembly-0.3.0-SNAPSHOT.jar
+wget https://github.com/tribbloid/spookystuff/releases/download/0.3.0-RC1/spookystuff-shell-assembly-0.3.0-SNAPSHOT.jar
+```
 
 b. to build from source code:
 ```bash
@@ -182,11 +185,11 @@ That's it! Now you have 4 options:
 
 ![ISpooky-notebook UI](http://i.imgur.com/gSQw6Ab.png)
 
-ISpooky JAR can be downloaded directly or compiled from source code:
+ISpooky JAR can be [downloaded directly](https://github.com/tribbloid/ISpooky/releases/tag/0.1.0-RC1) or compiled from source code:
 
 a. to download pre-built JAR directly:
 ```bash
-curl -w...
+wget https://github.com/tribbloid/ISpooky/releases/download/0.1.0-RC1/ispooky-assembly-0.1.0-SNAPSHOT.jar
 ```
 
 b. to build from source code:
