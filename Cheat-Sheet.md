@@ -1,6 +1,3 @@
-SpookyStuff > Cheat Sheet
------------
-
 Current implementation only supports Language INtegrated Query (LINQ), APIs are not finalized and may change anytime in the future. Support for SQL is on the roadmap but may be abandoned in favour of simplicity.
 
 Each query is a combination of 3 parts: Context, Action Plan and Extraction.
