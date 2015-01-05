@@ -1,6 +1,3 @@
-SpookyStuff > Installation Guide
-=================
-
 ###1. Install Dependencies
 
 ####1.a. 1-Line installation
