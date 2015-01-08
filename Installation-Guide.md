@@ -221,6 +221,7 @@ MASTER = '<your-Spark-master-URL>'
 c.KernelManager.kernel_cmd = [SPARK_HOME+"/bin/spark-submit",
  "--master", MASTER,
  "--class", "org.tribbloid.ispooky.SpookyMain",
+ "--conf", "spooky.root=<SpookyStuff working directory, required by web cache and RDD checkpoints>",
  "--conf", "<other-Spark-property>", #see [https://spark.apache.org/docs/latest/configuration.html] for details
  "--conf", "<even-more-Spark-properties>",
  ...
